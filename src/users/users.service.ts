@@ -11,13 +11,16 @@ export class UsersService {
         private usersRepository: Repository<User>,
     ) {}
 
-
     findAll() {
         return this.usersRepository.find();
     }
 
     findOne(id: number) {
         return this.usersRepository.findOneBy({ id });
+    }
+
+    findByEmail(email: string) {
+        return this.usersRepository.findOneBy({ email });
     }
 
     create(data: Partial<User>) {
