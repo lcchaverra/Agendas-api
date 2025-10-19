@@ -1,11 +1,14 @@
-// import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import { DocumentBuilder } from "@nestjs/swagger";
 
-// const config = new DocumentBuilder()
-//     .setTitle('Agendapp API')
-//     .setDescription('The Agendapp API description')
-//     .setVersion('1.0')
-//     .addBearerAuth()
-//     .build();
-
-// const document = SwaggerModule.createDocument(app, config);
-// SwaggerModule.setup('api/docs', app, document);
+export const Swaggerconfig = new DocumentBuilder()
+    .setTitle('Agendapp API')
+    .setDescription('The Agendapp API description')
+    .setVersion('1.0')
+    .addBearerAuth({
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        name: 'Authorization',
+        in: 'header',},
+        'access-token', 
+    ).build();
